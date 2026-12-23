@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  commitlint:
+    if: github.event_name == 'pull_request'
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/pr-title.yml@355bb72a8105c2e65319d5fc75db2243d93e68d3
+
+  ci:
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/gradle-ci.yml@355bb72a8105c2e65319d5fc75db2243d93e68d3
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+
+  release:
+    needs: ci
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      packages: read
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/release.yml@355bb72a8105c2e65319d5fc75db2243d93e68d3
+    with:
+      profile: application
+      dry-run: ${{ github.event_name == 'workflow_dispatch' }}
+    secrets:
+      RELEASE_BOT_ID: ${{ secrets.RELEASE_BOT_ID }}
+      RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}

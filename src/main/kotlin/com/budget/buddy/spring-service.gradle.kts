@@ -41,11 +41,7 @@ spotless {
 
 java {
   toolchain {
-    languageVersion = if (providers.environmentVariable("CI").orNull == "true") {
-      JavaLanguageVersion.current()
-    } else {
-      JavaLanguageVersion.of(25)
-    }
+    languageVersion = JavaLanguageVersion.of(25)
   }
 }
 

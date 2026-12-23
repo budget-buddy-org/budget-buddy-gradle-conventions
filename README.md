@@ -1,6 +1,6 @@
 # Budget Buddy Gradle conventions
 
-`com.budget.buddy.spring-service` configures Spring MVC services with
+`com.budget.buddy.spring-service` configures Java 25 Spring MVC services with
 OAuth2 resource server security, validation, Actuator, JSpecify,
 dependency locking, Spotless, JUnit Jupiter, JaCoCo and SonarCloud.
 The plugin adds `com.budgetbuddy:budget-buddy-contracts` with a preferred version
@@ -8,10 +8,8 @@ of `7.0.3`. Services inherit this default and can override it when needed.
 
 ## Use in a service
 
-Local builds default to Java 25. With `CI=true`, the toolchain follows the JDK
-running Gradle. Shared workflows install Java 25 by default. Pass an optional
-`java-version` input to select another JDK through `JAVA_HOME`. For local
-overrides, set `java.toolchain.languageVersion` in the service build.
+The plugin sets the Java toolchain to 25. Shared workflows v5.1.1 install the
+same JDK by default, so services can omit the Java version file.
 
 Add the plugin repository to `settings.gradle.kts`. Use a token with package
 read access to both the conventions and contracts repositories.
@@ -60,8 +58,7 @@ both suites and formatting checks. The XML coverage report combines both suites.
 
 ## Verify and release
 
-Run `./gradlew check` with JDK 25.
-It validates the plugin, publishes a test version
+Run `./gradlew check` with JDK 25. It validates the plugin, publishes a test version
 to an isolated Maven repository under `build/`, and tests a service that resolves
 the plugin by ID. Set `GITHUB_ACTOR` and `GITHUB_TOKEN` with read access to
 the contracts package for the isolated TestKit build.

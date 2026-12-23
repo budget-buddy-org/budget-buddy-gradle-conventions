@@ -1,53 +1,25 @@
 package com.budget.buddy
 
 import java.io.File
-import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome.SUCCESS
-import org.junit.Rule
-import org.junit.rules.TemporaryFolder
 
 class SpringServicePluginTest {
-  @get:Rule val service = TemporaryFolder()
-
-  @BeforeTest
-  fun prepareService() {
-    for (path in listOf("settings.gradle.kts", "build.gradle.kts", "src")) {
-      File("test-service", path).copyRecursively(service.root.resolve(path))
-    }
-  }
-
-  private fun runner(vararg arguments: String) =
+  private fun runService(vararg arguments: String) =
     GradleRunner.create()
-      .withProjectDir(service.root)
+      .withProjectDir(File("test-service"))
       .withArguments(
         *arguments, "--configuration-cache",
+        "dependencyInsight", "--dependency", "com.budgetbuddy:budget-buddy-contracts",
+        "--configuration", "runtimeClasspath",
         "-PpluginRepository=${System.getProperty("pluginRepository")}",
         "-PpluginVersion=${System.getProperty("pluginVersion")}",
       )
       .forwardOutput()
-
-  private fun runService(vararg arguments: String) =
-    runner(
-      *arguments, "dependencyInsight", "--dependency", "com.budgetbuddy:budget-buddy-contracts",
-      "--configuration", "runtimeClasspath",
-    ).build()
-
-  @Test
-  fun toolchainDefaultsToJava25AndUsesTheRunnerJdkInCi() {
-    service.root.resolve("build.gradle.kts").appendText(
-      "\nprintln(\"Toolchain: \" + java.toolchain.languageVersion.get())\n"
-    )
-    val environment = System.getenv() - "CI"
-    val result = runner("help").withEnvironment(environment).build()
-    assertContains(result.output, "Toolchain: 25")
-
-    val ci = runner("help").withEnvironment(environment + ("CI" to "true")).build()
-    assertContains(ci.output, "Toolchain: ${Runtime.version().feature()}")
-  }
+      .build()
 
   @Test
   fun publishedPluginChecksSpringService() {

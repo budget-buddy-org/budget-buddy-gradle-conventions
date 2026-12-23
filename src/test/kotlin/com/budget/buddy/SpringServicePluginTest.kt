@@ -2,7 +2,8 @@ package com.budget.buddy
 
 import java.io.File
 import kotlin.test.Test
-import org.assertj.core.api.Assertions.assertThat
+import kotlin.test.assertContains
+import kotlin.test.assertEquals
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome.SUCCESS
 
@@ -27,16 +28,15 @@ class SpringServicePluginTest {
   @Test
   fun publishedPluginChecksSpringService() {
     val result = runService("clean", "check")
-    assertThat(result.output).contains("com.budgetbuddy:budget-buddy-contracts:7.0.3")
+    assertContains(result.output, "com.budgetbuddy:budget-buddy-contracts:7.0.3")
     for (task in listOf("spotlessJavaCheck", "test", "integrationTest", "jacocoTestReport")) {
-      assertThat(result.task(":$task")?.outcome).`as`(task).isEqualTo(SUCCESS)
+      assertEquals(SUCCESS, result.task(":$task")?.outcome, task)
     }
   }
 
   @Test
   fun serviceCanOverrideContractsWithAnOlderVersion() {
     val result = runService("-PcontractsOverride=7.0.2")
-    assertThat(result.output)
-      .contains("com.budgetbuddy:budget-buddy-contracts:{prefer 7.0.3} -> 7.0.2")
+    assertContains(result.output, "com.budgetbuddy:budget-buddy-contracts:{prefer 7.0.3} -> 7.0.2")
   }
 }

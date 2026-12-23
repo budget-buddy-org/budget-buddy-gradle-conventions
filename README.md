@@ -55,10 +55,6 @@ both suites and formatting checks. The XML coverage report combines both suites.
 
 ## Verify and release
 
-Run `./gradlew spotlessApply` to format Kotlin sources and Gradle Kotlin scripts.
-Both `check` and `build` run `spotlessCheck`. The test service checks Java formatting
-through the convention plugin.
-
 Run `./gradlew check` with JDK 25. It validates the plugin, publishes a test version
 to an isolated Maven repository under `build/`, and tests a service that resolves
 the plugin by ID. Set `GITHUB_ACTOR` and `GITHUB_TOKEN` with read access to

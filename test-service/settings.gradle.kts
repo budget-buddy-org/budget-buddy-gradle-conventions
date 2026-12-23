@@ -1,7 +1,5 @@
 pluginManagement {
-  plugins {
-    id("com.budget.buddy.spring-service") version providers.gradleProperty("pluginVersion").get()
-  }
+  plugins { id("com.budget.buddy.spring-service") version providers.gradleProperty("pluginVersion").get() }
   repositories {
     maven(providers.gradleProperty("pluginRepository").get())
     gradlePluginPortal()

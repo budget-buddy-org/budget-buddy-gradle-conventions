@@ -19,16 +19,8 @@ repositories {
     content { includeModule("com.budgetbuddy", "budget-buddy-contracts") }
 
     // Dependabot authenticates through its proxy.
-    val actor =
-      providers
-        .gradleProperty("gpr.user")
-        .orElse(providers.environmentVariable("GITHUB_ACTOR"))
-        .orNull
-    val token =
-      providers
-        .gradleProperty("gpr.key")
-        .orElse(providers.environmentVariable("GITHUB_TOKEN"))
-        .orNull
+    val actor = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
+    val token = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
     if (!actor.isNullOrBlank() && !token.isNullOrBlank()) {
       credentials {
         username = actor
@@ -87,9 +79,7 @@ testing {
       dependencies {
         implementation(project())
         implementation("org.springframework.boot:spring-boot-starter-webmvc-test")
-        implementation(
-          "org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test",
-        )
+        implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
         implementation("org.springframework.boot:spring-boot-starter-security-test")
       }
 
@@ -144,11 +134,9 @@ tasks.jacocoTestReport {
     xml.required = true
   }
   executionData(fileTree(layout.buildDirectory).include("jacoco/integrationTest.exec"))
-  classDirectories.setFrom(
-    sourceSets.main.get().output.asFileTree.matching {
-      exclude("**/generated/**", "**/Application.class")
-    },
-  )
+  classDirectories.setFrom(sourceSets.main.get().output.asFileTree.matching {
+    exclude("**/generated/**", "**/Application.class")
+  })
 }
 
 sonar {

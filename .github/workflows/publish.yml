@@ -21,6 +21,6 @@ jobs:
       - name: Publish plugin and marker to GitHub Packages
         run: |
           [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          ./gradlew publish -PreleaseVersion="${GITHUB_REF_NAME#v}"
+          ./gradlew publishAllPublicationsToGitHubPackagesRepository -PreleaseVersion="${GITHUB_REF_NAME#v}"
         env:
           GITHUB_TOKEN: ${{ github.token }}

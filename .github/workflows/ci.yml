@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-gradle@355bb72a8105c2e65319d5fc75db2243d93e68d3
-      - run: ./check.sh
+      - run: ./gradlew check
 
   release:
     needs: verify

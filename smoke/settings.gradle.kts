@@ -1,6 +1,7 @@
 pluginManagement {
+  plugins { id("com.budget.buddy.spring-service") version providers.gradleProperty("pluginVersion").get() }
   repositories {
-    mavenLocal { content { includeGroupByRegex("com[.]budget[.]buddy.*") } }
+    maven(providers.gradleProperty("pluginRepository").get())
     gradlePluginPortal()
     mavenCentral()
   }

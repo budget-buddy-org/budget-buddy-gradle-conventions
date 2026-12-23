@@ -1,1 +1,1 @@
-plugins { id("com.budget.buddy.spring-service") version "1.2.3" }
+plugins { id("com.budget.buddy.spring-service") }

@@ -49,7 +49,7 @@ both suites and formatting checks. The XML coverage report combines both suites.
 
 ## Verify and release
 
-Run `./check.sh` with JDK 25. It validates the plugin, publishes a test version
+Run `./gradlew check` with JDK 25. It validates the plugin, publishes a test version
 to an isolated Maven repository under `build/`, and tests a service that resolves
 the plugin by ID. No GitHub credentials are needed.
 

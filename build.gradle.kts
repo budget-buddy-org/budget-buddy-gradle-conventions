@@ -16,10 +16,18 @@ dependencies {
   implementation(libs.dependency.management.gradle)
   implementation(libs.sonar.gradle)
   implementation(libs.spotless.gradle)
+
+  testImplementation(kotlin("test"))
 }
+
+val testRepository = layout.buildDirectory.dir("test-repository")
 
 publishing {
   repositories {
+    maven {
+      name = "test"
+      url = uri(testRepository)
+    }
     maven {
       name = "GitHubPackages"
       url = uri("https://maven.pkg.github.com/budget-buddy-org/budget-buddy-gradle-conventions")
@@ -29,4 +37,12 @@ publishing {
       }
     }
   }
+}
+
+tasks.test {
+  dependsOn("publishAllPublicationsToTestRepository")
+  inputs.dir(testRepository)
+  inputs.files(fileTree("smoke") { exclude("build/**", ".gradle/**") })
+  systemProperty("pluginRepository", testRepository.get().asFile.toURI())
+  systemProperty("pluginVersion", project.version)
 }

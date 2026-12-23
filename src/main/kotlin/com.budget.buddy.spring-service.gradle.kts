@@ -1,6 +1,5 @@
 plugins {
   java
-  `jvm-test-suite`
   jacoco
   id("org.springframework.boot")
   id("io.spring.dependency-management")
@@ -11,12 +10,20 @@ plugins {
 group = "com.budget.buddy"
 
 repositories {
+  mavenCentral()
   maven {
     name = "GitHubPackages"
     url = uri("https://maven.pkg.github.com/budget-buddy-org/budget-buddy-contracts")
-    credentials {
-      username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
-      password = project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
+    content { includeModule("com.budgetbuddy", "budget-buddy-contracts") }
+
+    // Dependabot authenticates through its proxy.
+    val actor = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
+    val token = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
+    if (!actor.isNullOrBlank() && !token.isNullOrBlank()) {
+      credentials {
+        username = actor
+        password = token
+      }
     }
   }
 }
@@ -36,10 +43,7 @@ java {
   }
 }
 
-val catalog = extensions.getByType<VersionCatalogsExtension>().named("libs")
-
 dependencies {
-  implementation(catalog.findLibrary("budget-buddy-contracts").get())
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
   implementation("org.springframework.boot:spring-boot-starter-security")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
@@ -124,12 +128,10 @@ tasks.jacocoTestReport {
   reports {
     xml.required = true
   }
-  executionData(fileTree(layout.buildDirectory).include("jacoco/*.exec"))
-  classDirectories.setFrom(files(classDirectories.files.map {
-    fileTree(it).matching {
-      exclude("**/generated/**", "**/Application.class")
-    }
-  }))
+  executionData(fileTree(layout.buildDirectory).include("jacoco/integrationTest.exec"))
+  classDirectories.setFrom(sourceSets.main.get().output.asFileTree.matching {
+    exclude("**/generated/**", "**/Application.class")
+  })
 }
 
 sonar {

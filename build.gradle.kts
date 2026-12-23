@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.budget.buddy"
-version = "0.0.1-SNAPSHOT"
+version = providers.gradleProperty("releaseVersion").getOrElse("0.0.1-SNAPSHOT")
 
 repositories {
   gradlePluginPortal()

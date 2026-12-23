@@ -15,18 +15,15 @@ jobs:
     if: github.event_name == 'pull_request'
     uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/pr-title.yml@355bb72a8105c2e65319d5fc75db2243d93e68d3
 
-  verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-gradle@355bb72a8105c2e65319d5fc75db2243d93e68d3
-      - run: ./gradlew check
+  ci:
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/gradle-ci.yml@355bb72a8105c2e65319d5fc75db2243d93e68d3
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
 
   release:
-    needs: verify
+    needs: ci
     if: github.event_name != 'pull_request'
     permissions:
       contents: read

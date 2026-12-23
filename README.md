@@ -54,7 +54,7 @@ to an isolated Maven repository under `build/`, and tests a service that resolve
 the plugin by ID. No GitHub credentials are needed.
 
 PRs run verification and the shared Conventional Commit title check. Use squash
-merges and preserve the title. After verification on main, the shared release
+After verification on main, the shared release
 workflow analyzes commits. Breaking changes trigger major releases, features
 trigger minor releases, and fixes, performance improvements and reverts trigger
 patches. Manual CI runs preview releases.

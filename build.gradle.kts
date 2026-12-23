@@ -1,6 +1,7 @@
 plugins {
   `kotlin-dsl`
   `maven-publish`
+  alias(libs.plugins.sonarqube)
 }
 
 group = "com.budget.buddy"
@@ -45,4 +46,16 @@ tasks.test {
   inputs.files(fileTree("test-service") { exclude("build/**", ".gradle/**") })
   systemProperty("pluginRepository", testRepository.get().asFile.toURI())
   systemProperty("pluginVersion", project.version)
+}
+
+dependencyLocking {
+  lockAllConfigurations()
+}
+
+sonar {
+  properties {
+    property("sonar.projectKey", "budget-buddy-org_budget-buddy-gradle-conventions")
+    property("sonar.organization", "budget-buddy-org")
+    property("sonar.gradle.scanAll", "true")
+  }
 }

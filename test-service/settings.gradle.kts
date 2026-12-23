@@ -7,4 +7,4 @@ pluginManagement {
   }
 }
 
-rootProject.name = "smoke"
+rootProject.name = "test-service"

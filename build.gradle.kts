@@ -42,7 +42,7 @@ publishing {
 tasks.test {
   dependsOn("publishAllPublicationsToTestRepository")
   inputs.dir(testRepository)
-  inputs.files(fileTree("smoke") { exclude("build/**", ".gradle/**") })
+  inputs.files(fileTree("test-service") { exclude("build/**", ".gradle/**") })
   systemProperty("pluginRepository", testRepository.get().asFile.toURI())
   systemProperty("pluginVersion", project.version)
 }

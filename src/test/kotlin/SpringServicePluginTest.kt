@@ -8,7 +8,7 @@ class SpringServicePluginTest {
   @Test
   fun publishedPluginChecksSpringService() {
     val result = GradleRunner.create()
-      .withProjectDir(File("smoke"))
+      .withProjectDir(File("test-service"))
       .withArguments(
         "clean", "check", "--configuration-cache",
         "-PpluginRepository=${System.getProperty("pluginRepository")}",

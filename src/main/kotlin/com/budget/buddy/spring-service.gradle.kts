@@ -50,7 +50,6 @@ dependencies {
     version { prefer("7.0.3") }
   }
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
-  implementation("org.springframework.boot:spring-boot-starter-security")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
   implementation("org.springframework.boot:spring-boot-starter-validation")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
@@ -79,7 +78,6 @@ testing {
         implementation(project())
         implementation("org.springframework.boot:spring-boot-starter-webmvc-test")
         implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server-test")
-        implementation("org.springframework.boot:spring-boot-starter-security-test")
       }
 
       targets {

@@ -8,10 +8,10 @@ of `7.0.3`. Services inherit this default and can override it when needed.
 
 ## Use in a service
 
-The plugin and shared workflows default to Java 25. To override the toolchain,
-pass `java-version` to the shared Java workflows. They install that JDK and
-set the Gradle project property `budgetBuddyJavaVersion`. For local builds,
-use `./gradlew build -PbudgetBuddyJavaVersion=26` with that JDK installed.
+Local builds default to Java 25. With `CI=true`, the toolchain follows the JDK
+running Gradle. Shared workflows install Java 25 by default. Pass an optional
+`java-version` input to select another JDK through `JAVA_HOME`. For local
+overrides, set `java.toolchain.languageVersion` in the service build.
 
 Add the plugin repository to `settings.gradle.kts`. Use a token with package
 read access to both the conventions and contracts repositories.

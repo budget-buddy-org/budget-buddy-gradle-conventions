@@ -37,17 +37,16 @@ class SpringServicePluginTest {
     ).build()
 
   @Test
-  fun toolchainDefaultsToJava25AndAcceptsAnOverride() {
+  fun toolchainDefaultsToJava25AndUsesTheRunnerJdkInCi() {
     service.root.resolve("build.gradle.kts").appendText(
       "\nprintln(\"Toolchain: \" + java.toolchain.languageVersion.get())\n"
     )
-    val environment = System.getenv() - "ORG_GRADLE_PROJECT_budgetBuddyJavaVersion"
+    val environment = System.getenv() - "CI"
     val result = runner("help").withEnvironment(environment).build()
     assertContains(result.output, "Toolchain: 25")
 
-    val override = environment + ("ORG_GRADLE_PROJECT_budgetBuddyJavaVersion" to "21")
-    val overridden = runner("help").withEnvironment(override).build()
-    assertContains(overridden.output, "Toolchain: 21")
+    val ci = runner("help").withEnvironment(environment + ("CI" to "true")).build()
+    assertContains(ci.output, "Toolchain: ${Runtime.version().feature()}")
   }
 
   @Test

@@ -41,9 +41,11 @@ spotless {
 
 java {
   toolchain {
-    languageVersion = providers.gradleProperty("budgetBuddyJavaVersion")
-      .map { JavaLanguageVersion.of(it.toInt()) }
-      .orElse(JavaLanguageVersion.of(25))
+    languageVersion = if (providers.environmentVariable("CI").orNull == "true") {
+      JavaLanguageVersion.current()
+    } else {
+      JavaLanguageVersion.of(25)
+    }
   }
 }
 

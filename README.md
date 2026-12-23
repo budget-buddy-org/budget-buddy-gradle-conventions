@@ -8,6 +8,9 @@ of `7.0.3`. Services inherit this default and can override it when needed.
 
 ## Use in a service
 
+The plugin sets the Java toolchain to 25. Shared workflows v5.1.1 install the
+same JDK by default, so services can omit the Java version file.
+
 Add the plugin repository to `settings.gradle.kts`. Use a token with package
 read access to both the conventions and contracts repositories.
 
@@ -35,7 +38,7 @@ In `build.gradle.kts`, replace the example version with the published version.
 
 ```kotlin
 plugins {
-  id("com.budget.buddy.spring-service") version "1.0.0"
+  id("com.budget.buddy.spring-service") version "1.0.1"
 }
 ```
 

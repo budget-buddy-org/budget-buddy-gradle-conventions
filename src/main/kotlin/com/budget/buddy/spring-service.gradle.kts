@@ -1,3 +1,5 @@
+package com.budget.buddy
+
 plugins {
   java
   jacoco

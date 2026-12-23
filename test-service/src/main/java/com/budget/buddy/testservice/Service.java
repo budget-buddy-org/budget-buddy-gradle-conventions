@@ -1,4 +1,4 @@
-package example;
+package com.budget.buddy.testservice;
 
 import lombok.Getter;
 import org.springframework.stereotype.Component;

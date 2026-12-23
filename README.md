@@ -53,9 +53,13 @@ Run `./gradlew check` with JDK 25. It validates the plugin, publishes a test ver
 to an isolated Maven repository under `build/`, and tests a service that resolves
 the plugin by ID. No GitHub credentials are needed.
 
-PRs run verification and the shared Conventional Commit title check. Use squash
-After verification on main, the shared release
-workflow analyzes commits. Breaking changes trigger major releases, features
+PRs run the shared Gradle build and Conventional Commit title check. The shared
+workflow authenticates to SonarCloud with GitHub OIDC for trusted PRs and main.
+Fork and Dependabot PRs run the build without Sonar analysis.
+After dependency changes, run `./gradlew build --write-locks` and review `gradle.lockfile`.
+
+Use squash merges and preserve the title. After verification on main, the
+shared release workflow analyzes commits. Breaking changes trigger major releases, features
 trigger minor releases, and fixes, performance improvements and reverts trigger
 patches. Manual CI runs preview releases.
 

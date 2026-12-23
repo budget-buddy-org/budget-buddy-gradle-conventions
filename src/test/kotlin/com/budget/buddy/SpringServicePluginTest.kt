@@ -1,25 +1,54 @@
 package com.budget.buddy
 
 import java.io.File
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome.SUCCESS
+import org.junit.Rule
+import org.junit.rules.TemporaryFolder
 
 class SpringServicePluginTest {
-  private fun runService(vararg arguments: String) =
+  @get:Rule val service = TemporaryFolder()
+
+  @BeforeTest
+  fun prepareService() {
+    for (path in listOf("settings.gradle.kts", "build.gradle.kts", "src")) {
+      File("test-service", path).copyRecursively(service.root.resolve(path))
+    }
+  }
+
+  private fun runner(vararg arguments: String) =
     GradleRunner.create()
-      .withProjectDir(File("test-service"))
+      .withProjectDir(service.root)
       .withArguments(
         *arguments, "--configuration-cache",
-        "dependencyInsight", "--dependency", "com.budgetbuddy:budget-buddy-contracts",
-        "--configuration", "runtimeClasspath",
         "-PpluginRepository=${System.getProperty("pluginRepository")}",
         "-PpluginVersion=${System.getProperty("pluginVersion")}",
       )
       .forwardOutput()
-      .build()
+
+  private fun runService(vararg arguments: String) =
+    runner(
+      *arguments, "dependencyInsight", "--dependency", "com.budgetbuddy:budget-buddy-contracts",
+      "--configuration", "runtimeClasspath",
+    ).build()
+
+  @Test
+  fun toolchainDefaultsToJava25AndAcceptsAnOverride() {
+    service.root.resolve("build.gradle.kts").appendText(
+      "\nprintln(\"Toolchain: \" + java.toolchain.languageVersion.get())\n"
+    )
+    val environment = System.getenv() - "ORG_GRADLE_PROJECT_budgetBuddyJavaVersion"
+    val result = runner("help").withEnvironment(environment).build()
+    assertContains(result.output, "Toolchain: 25")
+
+    val override = environment + ("ORG_GRADLE_PROJECT_budgetBuddyJavaVersion" to "21")
+    val overridden = runner("help").withEnvironment(override).build()
+    assertContains(overridden.output, "Toolchain: 21")
+  }
 
   @Test
   fun publishedPluginChecksSpringService() {

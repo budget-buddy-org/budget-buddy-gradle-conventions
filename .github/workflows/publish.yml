@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-gradle@355bb72a8105c2e65319d5fc75db2243d93e68d3
+      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-gradle@54ff841d6611b740f1c00a78ad373cdaf122388b
       - name: Publish plugin and marker to GitHub Packages
         run: |
           [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]

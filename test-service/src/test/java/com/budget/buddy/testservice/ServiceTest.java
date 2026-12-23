@@ -1,12 +1,12 @@
 package com.budget.buddy.testservice;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
 class ServiceTest {
   @Test
   void readsValue() {
-    assertEquals(42, new Service().getValue());
+    assertThat(new Service().getValue()).isEqualTo(42);
   }
 }

@@ -21,6 +21,7 @@ dependencies {
   implementation(libs.spotless.gradle)
 
   testImplementation(kotlin("test"))
+  testImplementation(libs.assertj.core)
 }
 
 spotless {

@@ -12,9 +12,13 @@ class SpringServicePluginTest {
     GradleRunner.create()
       .withProjectDir(File("test-service"))
       .withArguments(
-        *arguments, "--configuration-cache",
-        "dependencyInsight", "--dependency", "com.budgetbuddy:budget-buddy-contracts",
-        "--configuration", "runtimeClasspath",
+        *arguments,
+        "--configuration-cache",
+        "dependencyInsight",
+        "--dependency",
+        "com.budgetbuddy:budget-buddy-contracts",
+        "--configuration",
+        "runtimeClasspath",
         "-PpluginRepository=${System.getProperty("pluginRepository")}",
         "-PpluginVersion=${System.getProperty("pluginVersion")}",
       )

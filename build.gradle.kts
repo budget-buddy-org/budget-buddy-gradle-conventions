@@ -2,9 +2,11 @@ plugins {
   `kotlin-dsl`
   `maven-publish`
   alias(libs.plugins.sonarqube)
+  alias(libs.plugins.spotless)
 }
 
 group = "com.budget.buddy"
+
 version = providers.gradleProperty("releaseVersion").getOrElse("0.0.1-SNAPSHOT")
 
 repositories {
@@ -19,6 +21,17 @@ dependencies {
   implementation(libs.spotless.gradle)
 
   testImplementation(kotlin("test"))
+}
+
+spotless {
+  kotlin {
+    target("src/**/*.kt")
+    ktfmt().googleStyle()
+  }
+  kotlinGradle {
+    target("*.gradle.kts", "src/**/*.gradle.kts", "test-service/*.gradle.kts")
+    ktfmt().googleStyle()
+  }
 }
 
 val testRepository = layout.buildDirectory.dir("test-repository")

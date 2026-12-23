@@ -46,6 +46,9 @@ java {
 }
 
 dependencies {
+  implementation("com.budgetbuddy:budget-buddy-contracts") {
+    version { prefer("7.0.3") }
+  }
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
   implementation("org.springframework.boot:spring-boot-starter-security")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")

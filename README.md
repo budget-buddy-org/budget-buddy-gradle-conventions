@@ -3,12 +3,13 @@
 `com.budget.buddy.spring-service` configures Java 25 Spring MVC services with
 OAuth2 resource server security, validation, Actuator, Lombok, JSpecify,
 dependency locking, Spotless, JUnit Jupiter, JaCoCo and SonarCloud.
-Keep contracts versions, extra BOMs and service-specific dependencies in each app.
+The plugin adds `com.budgetbuddy:budget-buddy-contracts` with a preferred version
+of `7.0.3`. Services inherit this default and can override it when needed.
 
 ## Use in a service
 
 Add the plugin repository to `settings.gradle.kts`. Use a token with package
-read access to the conventions repository and, if used, the contracts repository.
+read access to both the conventions and contracts repositories.
 
 ```kotlin
 pluginManagement {
@@ -36,9 +37,14 @@ In `build.gradle.kts`, replace the example version with the published version.
 plugins {
   id("com.budget.buddy.spring-service") version "1.0.0"
 }
+```
 
+To override the contracts default, declare the desired version in the service.
+For example, a service that still needs 7.0.2 can use the following dependency.
+
+```kotlin
 dependencies {
-  implementation("com.budgetbuddy:budget-buddy-contracts:7.0.3")
+  implementation("com.budgetbuddy:budget-buddy-contracts:7.0.2")
 }
 ```
 
@@ -51,7 +57,8 @@ both suites and formatting checks. The XML coverage report combines both suites.
 
 Run `./gradlew check` with JDK 25. It validates the plugin, publishes a test version
 to an isolated Maven repository under `build/`, and tests a service that resolves
-the plugin by ID. No GitHub credentials are needed.
+the plugin by ID. Set `GITHUB_ACTOR` and `GITHUB_TOKEN` with read access to
+the contracts package for the isolated TestKit build.
 
 PRs run the shared Gradle build and Conventional Commit title check. The shared
 workflow authenticates to SonarCloud with GitHub OIDC for trusted PRs and main.

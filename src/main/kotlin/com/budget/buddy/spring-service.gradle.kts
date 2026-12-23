@@ -56,7 +56,6 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("org.jspecify:jspecify")
 
-  annotationProcessor("org.projectlombok:lombok")
   annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
 
   testImplementation("org.springframework.boot:spring-boot-starter-test")
@@ -95,23 +94,8 @@ testing {
 }
 
 configurations {
-  compileOnly {
-    extendsFrom(configurations.annotationProcessor.get())
-  }
-  testCompileOnly {
-    extendsFrom(configurations.compileOnly.get())
-  }
-  testAnnotationProcessor {
-    extendsFrom(configurations.annotationProcessor.get())
-  }
   named("integrationTestImplementation") {
     extendsFrom(configurations.testImplementation.get())
-  }
-  named("integrationTestCompileOnly") {
-    extendsFrom(configurations.testCompileOnly.get())
-  }
-  named("integrationTestAnnotationProcessor") {
-    extendsFrom(configurations.testAnnotationProcessor.get())
   }
 }
 

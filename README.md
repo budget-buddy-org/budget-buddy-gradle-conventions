@@ -1,7 +1,7 @@
 # Budget Buddy Gradle conventions
 
 `com.budget.buddy.spring-service` configures Java 25 Spring MVC services with
-OAuth2 resource server security, validation, Actuator, Lombok, JSpecify,
+OAuth2 resource server security, validation, Actuator, JSpecify,
 dependency locking, Spotless, JUnit Jupiter, JaCoCo and SonarCloud.
 The plugin adds `com.budgetbuddy:budget-buddy-contracts` with a preferred version
 of `7.0.3`. Services inherit this default and can override it when needed.

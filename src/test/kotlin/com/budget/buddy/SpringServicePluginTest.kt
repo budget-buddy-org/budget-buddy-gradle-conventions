@@ -13,7 +13,7 @@ class SpringServicePluginTest {
       .withProjectDir(File("test-service"))
       .withArguments(
         *arguments, "--configuration-cache",
-        "dependencyInsight", "--dependency", "com.budgetbuddy:budget-buddy-contracts",
+        "dependencyInsight", "--dependency", "com.budget.buddy:budget-buddy-contracts",
         "--configuration", "runtimeClasspath",
         "-PpluginRepository=${System.getProperty("pluginRepository")}",
         "-PpluginVersion=${System.getProperty("pluginVersion")}",
@@ -24,15 +24,15 @@ class SpringServicePluginTest {
   @Test
   fun publishedPluginChecksSpringService() {
     val result = runService("clean", "check")
-    assertContains(result.output, "com.budgetbuddy:budget-buddy-contracts:7.0.3")
+    assertContains(result.output, "com.budget.buddy:budget-buddy-contracts:8.0.0")
     for (task in listOf("spotlessJavaCheck", "test", "integrationTest", "jacocoTestReport")) {
       assertEquals(SUCCESS, result.task(":$task")?.outcome, task)
     }
   }
 
   @Test
-  fun serviceCanOverrideContractsWithAnOlderVersion() {
-    val result = runService("-PcontractsOverride=7.0.2")
-    assertContains(result.output, "com.budgetbuddy:budget-buddy-contracts:{prefer 7.0.3} -> 7.0.2")
+  fun serviceCanPinContractsVersion() {
+    val result = runService("-PcontractsOverride=8.0.0!!")
+    assertContains(result.output, "com.budget.buddy:budget-buddy-contracts:{strictly 8.0.0} -> 8.0.0")
   }
 }

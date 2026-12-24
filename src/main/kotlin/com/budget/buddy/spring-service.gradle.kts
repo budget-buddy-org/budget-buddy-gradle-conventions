@@ -16,7 +16,7 @@ repositories {
   maven {
     name = "GitHubPackages"
     url = uri("https://maven.pkg.github.com/budget-buddy-org/budget-buddy-contracts")
-    content { includeModule("com.budgetbuddy", "budget-buddy-contracts") }
+    content { includeModule("com.budget.buddy", "budget-buddy-contracts") }
 
     // Dependabot authenticates through its proxy.
     val actor = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
@@ -46,8 +46,8 @@ java {
 }
 
 dependencies {
-  implementation("com.budgetbuddy:budget-buddy-contracts") {
-    version { prefer("7.0.3") }
+  implementation("com.budget.buddy:budget-buddy-contracts") {
+    version { prefer("8.0.0") }
   }
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")

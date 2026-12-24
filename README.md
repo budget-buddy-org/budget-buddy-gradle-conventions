@@ -3,8 +3,8 @@
 `com.budget.buddy.spring-service` configures Java 25 Spring MVC services with
 OAuth2 resource server security, validation, Actuator, JSpecify,
 dependency locking, Spotless, JUnit Jupiter, JaCoCo and SonarCloud.
-The plugin adds `com.budgetbuddy:budget-buddy-contracts` with a preferred version
-of `7.0.3`. Services inherit this default and can override it when needed.
+The plugin adds `com.budget.buddy:budget-buddy-contracts` with a preferred version
+of `8.0.0`. Services inherit this default and can override it when needed.
 
 ## Use in a service
 
@@ -38,16 +38,16 @@ In `build.gradle.kts`, replace the example version with the published version.
 
 ```kotlin
 plugins {
-  id("com.budget.buddy.spring-service") version "1.0.1"
+  id("com.budget.buddy.spring-service") version "2.0.0"
 }
 ```
 
 To override the contracts default, declare the desired version in the service.
-For example, a service that still needs 7.0.2 can use the following dependency.
+Use a release published under the new group. Remove any declarations under the old group to avoid duplicate classes.
 
 ```kotlin
 dependencies {
-  implementation("com.budgetbuddy:budget-buddy-contracts:7.0.2")
+  implementation("com.budget.buddy:budget-buddy-contracts:8.0.0")
 }
 ```
 

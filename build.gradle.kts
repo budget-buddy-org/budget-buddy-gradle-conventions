@@ -58,10 +58,3 @@ sonar {
     property("sonar.gradle.scanAll", "true")
   }
 }
-
-// The functional test repository is populated only by the test lifecycle.
-afterEvaluate {
-  tasks.named("publish") {
-    setDependsOn(listOf("publishAllPublicationsToGitHubPackagesRepository"))
-  }
-}

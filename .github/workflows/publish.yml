@@ -10,17 +10,4 @@ permissions:
 
 jobs:
   publish:
-    if: "!github.event.release.prerelease"
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: budget-buddy-org/budget-buddy-workflows/.github/actions/setup-gradle@5c5fe19fbe428e7382472d5468305e049d4fbbfa
-      - name: Publish plugin and marker to GitHub Packages
-        run: |
-          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          ./gradlew publishAllPublicationsToGitHubPackagesRepository -PreleaseVersion="${GITHUB_REF_NAME#v}"
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/publish-gradle.yml@5ca19cbadfabea2edb721c6328ce82cd6b044198

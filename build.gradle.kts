@@ -5,7 +5,6 @@ plugins {
 }
 
 group = "com.budget.buddy"
-version = providers.gradleProperty("releaseVersion").getOrElse("0.0.1-SNAPSHOT")
 
 repositories {
   gradlePluginPortal()
@@ -57,5 +56,12 @@ sonar {
     property("sonar.projectKey", "budget-buddy-org_budget-buddy-gradle-conventions")
     property("sonar.organization", "budget-buddy-org")
     property("sonar.gradle.scanAll", "true")
+  }
+}
+
+// The functional test repository is populated only by the test lifecycle.
+afterEvaluate {
+  tasks.named("publish") {
+    setDependsOn(listOf("publishAllPublicationsToGitHubPackagesRepository"))
   }
 }

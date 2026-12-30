@@ -24,7 +24,7 @@ class SpringServicePluginTest {
   @Test
   fun publishedPluginChecksSpringService() {
     val result = runService("clean", "check")
-    assertContains(result.output, "com.budget.buddy:budget-buddy-contracts:9.0.0")
+    assertContains(result.output, "com.budget.buddy:budget-buddy-contracts:10.0.0")
     for (task in listOf("spotlessJavaCheck", "test", "integrationTest", "jacocoTestReport")) {
       assertEquals(SUCCESS, result.task(":$task")?.outcome, task)
     }

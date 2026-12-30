@@ -4,8 +4,8 @@
 OAuth2 resource server security, validation, Actuator, JSpecify,
 dependency locking, Spotless, JUnit Jupiter, JaCoCo and SonarCloud.
 The plugin adds `com.budget.buddy:budget-buddy-contracts` with a preferred version
-of `9.0.0`. Services inherit this default and can override it when needed.
-Contracts 9 uses `java.util.Currency` for currency fields and summary query parameters.
+of `10.0.0`. Services inherit this default and can override it when needed.
+Contracts 10 uses `java.util.Currency` for currency fields and summary query parameters.
 When upgrading, update Java callers and refresh the contracts entry in the service lockfile.
 
 ## Use in a service
@@ -85,7 +85,7 @@ enforce Java package names.
 Generated public contracts are a separate, versioned API surface. Keep generated
 contract packages distinct from the service implementation package and its
 domain model. For example, a generated contract namespace may be
-`com.budget.buddy.contracts.v9` and should not be renamed merely to match an
+`com.budget.buddy.contracts.v10` and should not be renamed merely to match an
 individual service package.
 
 Set the root project name to the repository name for the SonarCloud key.

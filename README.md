@@ -4,7 +4,9 @@
 OAuth2 resource server security, validation, Actuator, JSpecify,
 dependency locking, Spotless, JUnit Jupiter, JaCoCo and SonarCloud.
 The plugin adds `com.budget.buddy:budget-buddy-contracts` with a preferred version
-of `8.0.0`. Services inherit this default and can override it when needed.
+of `9.0.0`. Services inherit this default and can override it when needed.
+Contracts 9 uses `java.util.Currency` for currency fields and summary query parameters.
+When upgrading, update Java callers and refresh the contracts entry in the service lockfile.
 
 ## Use in a service
 
@@ -38,16 +40,15 @@ In `build.gradle.kts`, replace the example version with the published version.
 
 ```kotlin
 plugins {
-  id("com.budget.buddy.spring-service") version "1.2.0"
+  id("com.budget.buddy.spring-service") version "2.0.0"
 }
 ```
 
-To override the contracts default, declare the desired version in the service.
-Use a release published under the new group. Remove any declarations under the old group to avoid duplicate classes.
+Services that still need the old string signatures can temporarily pin contracts 8.
 
 ```kotlin
 dependencies {
-  implementation("com.budget.buddy:budget-buddy-contracts:8.0.0")
+  implementation("com.budget.buddy:budget-buddy-contracts:8.0.0!!")
 }
 ```
 

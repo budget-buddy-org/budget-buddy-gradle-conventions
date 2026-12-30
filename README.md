@@ -4,8 +4,8 @@
 OAuth2 resource server security, validation, Actuator, JSpecify,
 dependency locking, Spotless, JUnit Jupiter, JaCoCo and SonarCloud.
 The plugin adds `com.budget.buddy:budget-buddy-contracts` with a preferred version
-of `9.0.0`. Services inherit this default and can override it when needed.
-Contracts 9 uses `java.util.Currency` for currency fields and summary query parameters.
+of `10.0.0`. Services inherit this default and can override it when needed.
+Since 9.0.0 contracts uses `java.util.Currency` for currency fields and summary query parameters.
 When upgrading, update Java callers and refresh the contracts entry in the service lockfile.
 
 ## Use in a service
@@ -51,6 +51,42 @@ dependencies {
   implementation("com.budget.buddy:budget-buddy-contracts:8.0.0!!")
 }
 ```
+
+## Spring package structure
+
+Use the Java package root `com.budget.buddy.<service>` for each service.
+`<service>` is a short, lower-case service name, not the Maven artifact name or a
+transformation of it. Do not add underscores or repeat the organization or
+artifact name inside the package root. For example:
+
+```text
+com.budget.buddy.accounts
+com.budget.buddy.reporting
+com.budget.buddy.testservice
+```
+
+Put the `@SpringBootApplication` class in the service root. It is the component
+scan root, so components in subpackages are discovered from the root without
+duplicating component-scan configuration.
+
+Services may organize subpackages by domain or responsibility, depending on
+what makes the code easier to understand. Both forms are valid:
+
+```text
+com.budget.buddy.accounts.domain
+com.budget.buddy.accounts.application
+com.budget.buddy.accounts.infrastructure
+```
+
+This guidance does not prescribe a single subpackage tree or require layer,
+domain, or responsibility names. The convention plugin does not inspect or
+enforce Java package names.
+
+Generated public contracts are a separate, versioned API surface. Keep generated
+contract packages distinct from the service implementation package and its
+domain model. For example, a generated contract namespace may be
+`com.budget.buddy.contracts.v10` and should not be renamed merely to match an
+individual service package.
 
 Set the root project name to the repository name for the SonarCloud key.
 Run `./gradlew build --write-locks` when adopting the plugin and review the lockfile.

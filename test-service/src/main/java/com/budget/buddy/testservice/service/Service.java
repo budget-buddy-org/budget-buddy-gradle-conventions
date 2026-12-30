@@ -1,4 +1,4 @@
-package com.budget.buddy.testservice;
+package com.budget.buddy.testservice.service;
 
 import org.springframework.stereotype.Component;
 

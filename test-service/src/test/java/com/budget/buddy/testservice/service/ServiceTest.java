@@ -1,4 +1,4 @@
-package com.budget.buddy.testservice;
+package com.budget.buddy.testservice.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

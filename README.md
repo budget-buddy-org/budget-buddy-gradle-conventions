@@ -5,7 +5,7 @@ OAuth2 resource server security, validation, Actuator, JSpecify,
 dependency locking, Spotless, JUnit Jupiter, JaCoCo and SonarCloud.
 The plugin adds `com.budget.buddy:budget-buddy-contracts` with a preferred version
 of `10.0.0`. Services inherit this default and can override it when needed.
-Contracts 10 uses `java.util.Currency` for currency fields and summary query parameters.
+Since 9.0.0 contracts uses `java.util.Currency` for currency fields and summary query parameters.
 When upgrading, update Java callers and refresh the contracts entry in the service lockfile.
 
 ## Use in a service

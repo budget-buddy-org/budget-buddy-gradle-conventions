@@ -40,7 +40,7 @@ In `build.gradle.kts`, replace the example version with the published version.
 
 ```kotlin
 plugins {
-  id("com.budget.buddy.spring-service") version "2.0.0"
+  id("com.budget.buddy.spring-service") version "1.3.0"
 }
 ```
 

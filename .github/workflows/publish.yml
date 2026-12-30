@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   publish:
-    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/publish-gradle.yml@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/publish-gradle.yml@3d1b8d9444615d480720cb4be47f5f49e388981d

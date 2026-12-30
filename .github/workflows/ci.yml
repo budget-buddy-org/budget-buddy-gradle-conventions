@@ -13,10 +13,10 @@ permissions:
 jobs:
   commitlint:
     if: github.event_name == 'pull_request'
-    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/pr-title.yml@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/pr-title.yml@3d1b8d9444615d480720cb4be47f5f49e388981d
 
   ci:
-    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/gradle-ci.yml@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/gradle-ci.yml@3d1b8d9444615d480720cb4be47f5f49e388981d
     permissions:
       contents: read
       packages: read
@@ -28,7 +28,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/release.yml@e6ca838896cca8edb1f10f8a1d44e0be587ec3e0
+    uses: budget-buddy-org/budget-buddy-workflows/.github/workflows/release.yml@3d1b8d9444615d480720cb4be47f5f49e388981d
     with:
       profile: application
       dry-run: ${{ github.event_name == 'workflow_dispatch' }}

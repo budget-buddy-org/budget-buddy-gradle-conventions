@@ -40,7 +40,7 @@ In `build.gradle.kts`, replace the example version with the published version.
 
 ```kotlin
 plugins {
-  id("com.budget.buddy.spring-service") version "1.3.0"
+  id("com.budget.buddy.spring-service") version "1.5.0"
 }
 ```
 
@@ -92,6 +92,25 @@ Set the root project name to the repository name for the SonarCloud key.
 Run `./gradlew build --write-locks` when adopting the plugin and review the lockfile.
 Put integration tests in `src/integrationTest/java`. The service's `check` runs
 both suites and formatting checks. The XML coverage report combines both suites.
+
+## OTLP metrics
+
+The plugin supplies Micrometer's OTLP registry and Spring Boot's OpenTelemetry
+configuration module. Keep a distinct `spring.application.name` in each service.
+Spring Boot enables the registry when present, so set this default in each
+service's application.yaml before upgrading.
+
+```yaml
+management:
+  otlp:
+    metrics:
+      export:
+        enabled: false
+```
+
+Enable each deployment separately with `MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED=true`
+and set `MANAGEMENT_OTLP_METRICS_EXPORT_URL` to the collector's full HTTP
+metrics endpoint, including `/v1/metrics`. Keep credentials on the collector.
 
 ## Verify and release
 

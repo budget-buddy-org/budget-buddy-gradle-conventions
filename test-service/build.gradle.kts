@@ -5,3 +5,7 @@ providers.gradleProperty("contractsOverride").orNull?.let { version ->
     implementation("com.budget.buddy:budget-buddy-contracts:$version")
   }
 }
+
+dependencies {
+  integrationTestImplementation("org.springframework.boot:spring-boot-starter-restclient")
+}

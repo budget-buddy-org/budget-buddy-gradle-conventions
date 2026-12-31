@@ -96,7 +96,9 @@ both suites and formatting checks. The XML coverage report combines both suites.
 ## Observability
 
 The convention provides the Spring Boot OpenTelemetry starter, Micrometer OTLP
-registry and a shared defaults file. Import it from the service's application.yaml.
+registry and a shared defaults file. The OTLP exporter uses the JDK HTTP
+sender. Keep the trace transport set to HTTP. Import the shared file from
+the service's application.yaml.
 Keep the service name, domain instrumentation and HTTP client choices in the app.
 
 ```yaml

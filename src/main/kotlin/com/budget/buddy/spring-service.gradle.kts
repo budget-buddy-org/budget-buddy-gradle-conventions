@@ -54,7 +54,10 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-validation")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("io.micrometer:micrometer-registry-otlp")
-  implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
+  implementation("org.springframework.boot:spring-boot-starter-opentelemetry") {
+    exclude(group = "io.opentelemetry", module = "opentelemetry-exporter-sender-okhttp")
+  }
+  runtimeOnly("io.opentelemetry:opentelemetry-exporter-sender-jdk")
   implementation("org.jspecify:jspecify")
 
   annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")

@@ -53,6 +53,8 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
   implementation("org.springframework.boot:spring-boot-starter-validation")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
+  implementation("io.micrometer:micrometer-registry-otlp")
+  runtimeOnly("org.springframework.boot:spring-boot-opentelemetry")
   implementation("org.jspecify:jspecify")
 
   annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")

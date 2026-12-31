@@ -54,13 +54,26 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-validation")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("io.micrometer:micrometer-registry-otlp")
-  runtimeOnly("org.springframework.boot:spring-boot-opentelemetry")
+  implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
   implementation("org.jspecify:jspecify")
 
   annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
 
   testImplementation("org.springframework.boot:spring-boot-starter-test")
   testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// Services import these defaults explicitly so their own application files stay intact.
+tasks.processResources {
+  val defaults = """
+    management.otlp.metrics.export.enabled=false
+    management.tracing.export.enabled=false
+    management.logging.export.otlp.enabled=false
+  """.trimIndent()
+  inputs.property("observabilityDefaults", defaults)
+  doLast {
+    destinationDir.resolve("budget-buddy-observability.properties").writeText(defaults)
+  }
 }
 
 dependencyLocking {

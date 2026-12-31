@@ -40,7 +40,7 @@ In `build.gradle.kts`, replace the example version with the published version.
 
 ```kotlin
 plugins {
-  id("com.budget.buddy.spring-service") version "1.5.0"
+  id("com.budget.buddy.spring-service") version "1.6.0"
 }
 ```
 
@@ -93,24 +93,30 @@ Run `./gradlew build --write-locks` when adopting the plugin and review the lock
 Put integration tests in `src/integrationTest/java`. The service's `check` runs
 both suites and formatting checks. The XML coverage report combines both suites.
 
-## OTLP metrics
+## Observability
 
-The plugin supplies Micrometer's OTLP registry and Spring Boot's OpenTelemetry
-configuration module. Keep a distinct `spring.application.name` in each service.
-Spring Boot enables the registry when present, so set this default in each
-service's application.yaml before upgrading.
+The convention provides the Spring Boot OpenTelemetry starter, Micrometer OTLP
+registry and a shared defaults file. Import it from the service's application.yaml.
+Keep the service name, domain instrumentation and HTTP client choices in the app.
 
 ```yaml
-management:
-  otlp:
-    metrics:
-      export:
-        enabled: false
+spring:
+  config:
+    import: classpath:budget-buddy-observability.properties
 ```
 
-Enable each deployment separately with `MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED=true`
-and set `MANAGEMENT_OTLP_METRICS_EXPORT_URL` to the collector's full HTTP
-metrics endpoint, including `/v1/metrics`. Keep credentials on the collector.
+This disables OTLP metrics, trace propagation/export and OTLP log export by
+default. Set each signal independently at deployment. Keep cloud credentials
+on the private collector and sensitive data out of spans.
+
+| Signal | Enable | HTTP endpoint |
+|---|---|---|
+| Metrics | `management.otlp.metrics.export.enabled` | `management.otlp.metrics.export.url` ending in `/v1/metrics` |
+| Traces | `management.tracing.export.enabled` | `management.opentelemetry.tracing.export.otlp.endpoint` ending in `/v1/traces` |
+
+For isolated tracing tests set `management.tracing.sampling.probability` to 1.
+Use Boot's configured client builders for W3C propagation. The REST client
+starter is scoped to the fixture's integration tests.
 
 ## Verify and release
 

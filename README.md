@@ -126,11 +126,18 @@ Spring Boot owns the OpenTelemetry instance, batching, bounded queue and
 shutdown. The appender attaches to `com.budget.buddy` during context startup
 and detaches on close. Startup output before registration stays local.
 
-The bridge sends WARN and ERROR with a fixed body, timestamp and severity.
-It never copies message text, arguments, MDC values, exceptions or arbitrary
-key-value pairs. Console logging is unchanged. Keep resource attributes safe
-and the collector filter enabled. Application event classification is a
-separate service concern. Framework logs outside this package stay local.
+The OpenTelemetry Logback appender exports application WARN and ERROR events
+with the formatted message and logger name (instrumentation scope). A supplied
+throwable includes its type, message and stack trace, including nested causes.
+MDC and structured key-value attributes are excluded. Framework loggers outside
+this package stay local. Console logging is unchanged.
+
+Before upgrading a service with export enabled, review its messages, formatted
+arguments and exceptions for credentials, personal data and request or response
+bodies. The appender does not redact them. Review collector policy separately.
+A collector that rewrites bodies or drops exception attributes will still hide
+these details in Loki.
+
 The current span supplies trace and span IDs even for unsampled requests.
 Only sampled traces can be opened in Tempo. Delivery is best effort during
 outages and records can be dropped when retries or queue capacity run out.

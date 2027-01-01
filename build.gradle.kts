@@ -60,12 +60,14 @@ sonar {
 }
 
 // Keep Spring and Logback runtime classes off the Gradle plugin classpath.
+val logbackAppender = "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0:2.34.0-alpha"
 val loggingSource = sourceSets.create("logging")
 dependencies {
   val compileOnly = loggingSource.compileOnlyConfigurationName
   add(compileOnly, platform("org.springframework.boot:spring-boot-dependencies:${libs.versions.spring.boot.get()}"))
   add(compileOnly, "org.springframework.boot:spring-boot-autoconfigure")
   add(compileOnly, "io.opentelemetry:opentelemetry-api")
+  add(compileOnly, logbackAppender)
   add(compileOnly, "ch.qos.logback:logback-classic")
 }
 
@@ -77,6 +79,14 @@ val loggingJar = tasks.register<Jar>("loggingJar") {
 publishing.publications.create<MavenPublication>("logging") {
   artifactId = "budget-buddy-logging"
   artifact(loggingJar)
+  val (group, module, version) = logbackAppender.split(":")
+  pom.withXml {
+    val dependency = asNode().appendNode("dependencies").appendNode("dependency")
+    dependency.appendNode("groupId", group)
+    dependency.appendNode("artifactId", module)
+    dependency.appendNode("version", version)
+    dependency.appendNode("scope", "runtime")
+  }
 }
 
 tasks.processResources {

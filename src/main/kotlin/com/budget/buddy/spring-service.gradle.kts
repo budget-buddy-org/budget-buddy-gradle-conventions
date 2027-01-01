@@ -13,10 +13,10 @@ group = "com.budget.buddy"
 
 repositories {
   mavenCentral()
-  maven {
-    name = "GitHubPackages"
-    url = uri("https://maven.pkg.github.com/budget-buddy-org/budget-buddy-contracts")
-    content { includeModule("com.budget.buddy", "budget-buddy-contracts") }
+  fun githubPackages(repository: String, module: String) = maven {
+    name = repository
+    url = uri("https://maven.pkg.github.com/budget-buddy-org/$repository")
+    content { includeModule("com.budget.buddy", module) }
 
     // Dependabot authenticates through its proxy.
     val actor = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
@@ -28,6 +28,8 @@ repositories {
       }
     }
   }
+  githubPackages("budget-buddy-contracts", "budget-buddy-contracts")
+  githubPackages("budget-buddy-gradle-conventions", "budget-buddy-logging")
 }
 
 spotless {
@@ -45,7 +47,11 @@ java {
   }
 }
 
+val loggingVersion = checkNotNull(javaClass.getResourceAsStream("/budget-buddy-logging.version"))
+  .bufferedReader().use { it.readText().trim() }
+
 dependencies {
+  runtimeOnly("com.budget.buddy:budget-buddy-logging:$loggingVersion")
   implementation("com.budget.buddy:budget-buddy-contracts") {
     version { prefer("10.0.0") }
   }

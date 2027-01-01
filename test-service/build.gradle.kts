@@ -1,4 +1,5 @@
 plugins { id("com.budget.buddy.spring-service") }
+repositories { maven(providers.gradleProperty("pluginRepository").get()) }
 
 providers.gradleProperty("contractsOverride").orNull?.let { version ->
   dependencies {

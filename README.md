@@ -115,6 +115,25 @@ on the private collector and sensitive data out of spans.
 |---|---|---|
 | Metrics | `management.otlp.metrics.export.enabled` | `management.otlp.metrics.export.url` ending in `/v1/metrics` |
 | Traces | `management.tracing.export.enabled` | `management.opentelemetry.tracing.export.otlp.endpoint` ending in `/v1/traces` |
+| Logs | `management.logging.export.otlp.enabled` | `management.opentelemetry.logging.export.otlp.endpoint` ending in `/v1/logs` |
+
+### Application logs
+
+The plugin adds the matching `com.budget.buddy:budget-buddy-logging` JAR
+at runtime. Set both log properties above to export through the private
+collector. No extra Logback XML, agent or second SDK is required.
+Spring Boot owns the OpenTelemetry instance, batching, bounded queue and
+shutdown. The appender attaches to `com.budget.buddy` during context startup
+and detaches on close. Startup output before registration stays local.
+
+The bridge sends WARN and ERROR with a fixed body, timestamp and severity.
+It never copies message text, arguments, MDC values, exceptions or arbitrary
+key-value pairs. Console logging is unchanged. Keep resource attributes safe
+and the collector filter enabled. Application event classification is a
+separate service concern. Framework logs outside this package stay local.
+The current span supplies trace and span IDs even for unsampled requests.
+Only sampled traces can be opened in Tempo. Delivery is best effort during
+outages and records can be dropped when retries or queue capacity run out.
 
 For isolated tracing tests set `management.tracing.sampling.probability` to 1.
 Use Boot's configured client builders for W3C propagation. The REST client
@@ -140,6 +159,6 @@ patches. Manual CI runs preview releases.
 Install the release GitHub App on this repository and grant access to
 `RELEASE_BOT_ID` and `RELEASE_BOT_PRIVATE_KEY`. The app creates a GitHub release.
 Publishing a stable release tagged `vX.Y.Z` triggers publication of the plugin
-JAR and marker to GitHub Packages at version `X.Y.Z`. Grant consuming repositories
-read access to both packages. If publication fails, inspect the Publish plugin
+JAR, marker and logging JAR to GitHub Packages at version `X.Y.Z`. Grant consuming repositories
+read access to all three packages. If publication fails, inspect the Publish plugin
 run and package versions before retrying.

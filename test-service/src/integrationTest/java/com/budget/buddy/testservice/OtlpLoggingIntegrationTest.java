@@ -62,13 +62,12 @@ class OtlpLoggingIntegrationTest {
                       + "/v1/logs")) {
         assertEquals(
             "false", context.getEnvironment().getProperty("management.tracing.export.enabled"));
-        LoggerFactory.getLogger(getClass()).warn("local-only");
+        LoggerFactory.getLogger(getClass()).warn("shutdown-warning");
       }
       var batch = batches.poll(5, TimeUnit.SECONDS);
       assertNotNull(batch);
       String payload = new String(batch, StandardCharsets.ISO_8859_1);
-      assertTrue(payload.contains("Application warning"));
-      assertFalse(payload.contains("local-only"));
+      assertTrue(payload.contains("shutdown-warning"));
     } finally {
       receiver.stop(0);
     }
@@ -76,7 +75,7 @@ class OtlpLoggingIntegrationTest {
 
   @ParameterizedTest
   @ValueSource(ints = {0, 1})
-  void exportsOnlySafeCorrelatedApplicationWarningsAndErrors(int sampling) throws Exception {
+  void exportsCorrelatedApplicationDiagnostics(int sampling) throws Exception {
     var receiver = receiver(sampling == 0);
     var root = (Logger) LoggerFactory.getLogger("com.budget.buddy");
     var log = LoggerFactory.getLogger(getClass());
@@ -100,8 +99,8 @@ class OtlpLoggingIntegrationTest {
           var ignored = MDC.putCloseable("userId", "CANARY")) {
         log.info("CANARY");
         LoggerFactory.getLogger("io.opentelemetry.test").warn("CANARY");
-        log.atWarn().addKeyValue("secret", "CANARY").log("CANARY {}", "CANARY");
-        log.error("CANARY", new IllegalArgumentException("CANARY"));
+        log.atWarn().addKeyValue("secret", "CANARY").log("Request failed with HTTP {}", 503);
+        log.error("Fixture failure", new IllegalArgumentException("invalid fixture"));
       } finally {
         span.end();
       }
@@ -110,8 +109,15 @@ class OtlpLoggingIntegrationTest {
       String payload = new String(batch, StandardCharsets.ISO_8859_1);
       assertTrue(payload.contains("log-fixture"));
       assertFalse(payload.contains("CANARY"));
-      assertEquals(2, payload.split("Application warning", -1).length);
-      assertEquals(2, payload.split("Application failure", -1).length);
+      assertEquals(2, payload.split("Request failed with HTTP 503", -1).length);
+      assertEquals(2, payload.split("Fixture failure", -1).length);
+      assertTrue(payload.contains(getClass().getName()));
+      assertTrue(payload.contains("exception.type"));
+      assertTrue(payload.contains("java.lang.IllegalArgumentException"));
+      assertTrue(payload.contains("exception.message"));
+      assertTrue(payload.contains("invalid fixture"));
+      assertTrue(payload.contains("exception.stacktrace"));
+      assertTrue(payload.contains("OtlpLoggingIntegrationTest.java:"));
       String hex = HexFormat.of().formatHex(batch);
       assertTrue(hex.contains(span.context().traceId()));
       assertTrue(hex.contains(span.context().spanId()));
